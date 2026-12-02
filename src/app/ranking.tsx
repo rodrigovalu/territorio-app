@@ -7,7 +7,7 @@ import { DemoTag } from '@/components/DemoTag';
 import { Dot, Sub, styles as ui } from '@/components/ui';
 import { getLeaderboard, type LeaderRow } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import { currentMonthInfo, fmtKm } from '@/lib/format';
+import { fmtKm } from '@/lib/format';
 import { colors } from '@/theme';
 
 export default function Ranking() {
@@ -15,7 +15,6 @@ export default function Ranking() {
   const [rows, setRows] = useState<LeaderRow[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const month = currentMonthInfo();
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -44,12 +43,12 @@ export default function Ranking() {
         refreshControl={<RefreshControl refreshing={loading} onRefresh={load} tintColor={colors.accent} />}
         ListHeaderComponent={
           <View style={{ marginBottom: 10 }}>
-            <Sub>Territórios dominados em {month.label}</Sub>
+            <Sub>Territórios dominados agora</Sub>
             {error && <Text style={ui.error}>{error}</Text>}
           </View>
         }
         ListEmptyComponent={
-          !loading ? <Text style={ui.sub}>Ninguém correu este mês ainda. Seja o primeiro!</Text> : undefined
+          !loading ? <Text style={ui.sub}>Ninguém correu ainda. Seja o primeiro!</Text> : undefined
         }
         renderItem={({ item }) => {
           const me = item.user_id === session?.user.id;
@@ -65,7 +64,7 @@ export default function Ranking() {
                   </Text>
                   {item.is_demo && <DemoTag />}
                 </View>
-                <Text style={ui.rowSmall}>{fmtKm(item.total_km)} km no mês</Text>
+                <Text style={ui.rowSmall}>{fmtKm(item.total_km)} km nos territórios</Text>
               </View>
               <Text style={ui.rowValue}>
                 {item.territories} {item.territories === 1 ? 'território' : 'territórios'}

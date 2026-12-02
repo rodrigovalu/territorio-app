@@ -8,7 +8,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DemoTag } from '@/components/DemoTag';
 import { getMyAlerts, getTerritories, type Territory } from '@/lib/api';
-import { currentMonthInfo } from '@/lib/format';
 import { HEX_AREA_KM2, cellBoundary, cellCenter, cellsInBounds, type LatLng } from '@/lib/grid';
 import { colors, mapStyleDark, withAlpha } from '@/theme';
 import { useAuth } from '@/lib/auth';
@@ -44,7 +43,6 @@ export default function MapScreen() {
   const [hasLocation, setHasLocation] = useState(false);
   const reqId = useRef(0);
   const [unread, setUnread] = useState(0);
-  const month = currentMonthInfo();
 
   // centraliza no usuário se a permissão já foi concedida (não pede aqui)
   useEffect(() => {
@@ -210,7 +208,7 @@ export default function MapScreen() {
               PACE <Text style={{ color: colors.accent }}>HUNTER</Text>
             </Text>
             <Text style={s.month}>
-              {month.label} · {month.daysLeft === 0 ? 'último dia' : `faltam ${month.daysLeft} dias`}
+              Corra e conquiste territórios
             </Text>
           </View>
           <Pressable

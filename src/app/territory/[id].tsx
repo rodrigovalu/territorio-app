@@ -6,7 +6,7 @@ import { DemoTag } from '@/components/DemoTag';
 import { Dot, Sub, Title, styles as ui } from '@/components/ui';
 import { getCellRanking, type CellRank } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import { currentMonthInfo, fmtKm } from '@/lib/format';
+import { fmtKm } from '@/lib/format';
 import { HEX_AREA_KM2, isValidCellId } from '@/lib/grid';
 import { colors } from '@/theme';
 
@@ -15,7 +15,6 @@ export default function TerritoryScreen() {
   const { session } = useAuth();
   const [rows, setRows] = useState<CellRank[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const month = currentMonthInfo();
 
   useEffect(() => {
     if (!isValidCellId(id)) {
@@ -34,7 +33,7 @@ export default function TerritoryScreen() {
     <ScrollView style={ui.screen} contentContainerStyle={{ padding: 20 }}>
       <Title>Território {id}</Title>
       <Sub>
-        {Math.round(HEX_AREA_KM2)} km² · disputa de {month.label}
+        {Math.round(HEX_AREA_KM2)} km² · km acumulados de cada corredor
       </Sub>
 
       {error && <Text style={ui.error}>{error}</Text>}
@@ -42,7 +41,7 @@ export default function TerritoryScreen() {
 
       {rows && rows.length === 0 && (
         <Text style={[ui.sub, { marginTop: 18, fontSize: 15 }]}>
-          Território livre! Corra aqui este mês e ele é seu.
+          Território livre! Corra aqui e ele é seu.
         </Text>
       )}
 
@@ -73,7 +72,7 @@ export default function TerritoryScreen() {
           )}
           {leader?.user_id === me && (
             <Text style={[ui.sub, { marginTop: 16, fontSize: 14.5, color: colors.success }]}>
-              Você é o dono! Continue correndo para manter a liderança até o fim do mês.
+              Você é o dono! Ele fica com você até alguém te ultrapassar — continue somando km aqui para ampliar a vantagem.
             </Text>
           )}
         </View>

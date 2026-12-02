@@ -11,7 +11,7 @@ export const LEGAL_SECTIONS: { title: string; body: string }[] = [
     title: 'Resumo',
     body:
       'O Pace Hunter registra suas corridas pelo GPS do celular para somar quilômetros em regiões do mapa. ' +
-      'Quem corre mais em uma região durante o mês é o dono dela. Outros usuários veem apenas o seu nome, ' +
+      'Quem acumula mais quilômetros em uma região é o dono dela, até que alguém o ultrapasse. Outros usuários veem apenas o seu nome, ' +
       'a sua cor e quantos km você somou em cada região — nunca o seu trajeto.',
   },
   {
@@ -34,7 +34,7 @@ export const LEGAL_SECTIONS: { title: string; body: string }[] = [
     title: '3. Para que usamos',
     body:
       '• Calcular a distância das suas corridas e os km em cada território (execução do contrato, art. 7º, V, LGPD).\n' +
-      '• Montar os rankings mensais visíveis aos demais usuários.\n' +
+      '• Montar os rankings visíveis aos demais usuários.\n' +
       '• Mostrar seu histórico, estatísticas e conceder medalhas.\n' +
       '• Prevenir fraudes (por exemplo, km registrados de carro), com base no legítimo interesse (art. 7º, IX).\n' +
       'Não vendemos seus dados e não os usamos para publicidade.',
@@ -42,7 +42,7 @@ export const LEGAL_SECTIONS: { title: string; body: string }[] = [
   {
     title: '4. O que outros usuários veem',
     body:
-      'Seu nome de exibição, foto, cor e os km somados em cada território no mês. O percurso das corridas, ' +
+      'Seu nome de exibição, foto, cor e os km somados em cada território. O percurso das corridas, ' +
       'os horários, as estatísticas e as medalhas ficam visíveis apenas para você.',
   },
   {

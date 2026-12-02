@@ -76,7 +76,7 @@ function Gate() {
           options={{ presentation: 'modal', headerShown: true, title: 'Território' }}
         />
         <Stack.Screen name="activity/[id]" options={{ headerShown: true, title: 'Corrida' }} />
-        <Stack.Screen name="ranking" options={{ headerShown: true, title: 'Ranking do mês' }} />
+        <Stack.Screen name="ranking" options={{ headerShown: true, title: 'Ranking' }} />
         <Stack.Screen name="alerts" options={{ headerShown: true, title: 'Alertas de território' }} />
       </Stack.Protected>
     </Stack>

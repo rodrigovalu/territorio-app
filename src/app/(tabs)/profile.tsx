@@ -142,7 +142,7 @@ export default function Profile() {
         <View style={{ marginTop: 28, gap: 10 }}>
           <Button title="Minhas corridas" variant="secondary" onPress={() => router.navigate('/activities')} />
           <Button title="Minhas medalhas" variant="secondary" onPress={() => router.navigate('/medals')} />
-          <Button title="Ranking do mês" variant="secondary" onPress={() => router.push('/ranking')} />
+          <Button title="Ranking" variant="secondary" onPress={() => router.push('/ranking')} />
           <Button title="Alertas de território" variant="secondary" onPress={() => router.push('/alerts')} />
           <View style={s.toggle}>
             <View style={{ flex: 1 }}>

@@ -4,7 +4,7 @@
 
 ## Resumo
 
-O Pace Hunter registra suas corridas pelo GPS do celular para somar quilômetros em regiões do mapa. Quem corre mais em uma região durante o mês é o dono dela. Outros usuários veem apenas o seu nome, a sua cor e quantos km você somou em cada região — nunca o seu trajeto.
+O Pace Hunter registra suas corridas pelo GPS do celular para somar quilômetros em regiões do mapa. Quem acumula mais quilômetros em uma região é o dono dela, até que alguém o ultrapasse. Outros usuários veem apenas o seu nome, a sua cor e quantos km você somou em cada região — nunca o seu trajeto.
 
 ## 1. Quem é o controlador dos dados
 
@@ -22,14 +22,14 @@ Não coletamos localização fora das corridas, nem contatos, fotos, microfone o
 ## 3. Para que usamos
 
 - Calcular a distância das suas corridas e os km em cada território (execução do contrato, art. 7º, V, LGPD).
-- Montar os rankings mensais visíveis aos demais usuários.
+- Montar os rankings visíveis aos demais usuários.
 - Mostrar seu histórico, estatísticas e conceder medalhas.
 - Prevenir fraudes (por exemplo, km registrados de carro), com base no legítimo interesse (art. 7º, IX).
 Não vendemos seus dados e não os usamos para publicidade.
 
 ## 4. O que outros usuários veem
 
-Seu nome de exibição, foto, cor e os km somados em cada território no mês. O percurso das corridas, os horários, as estatísticas e as medalhas ficam visíveis apenas para você.
+Seu nome de exibição, foto, cor e os km somados em cada território. O percurso das corridas, os horários, as estatísticas e as medalhas ficam visíveis apenas para você.
 
 ## 5. Onde os dados ficam e por quanto tempo
 

@@ -38,8 +38,8 @@ export default function Login() {
         <Text style={s.tag}>Corra, some quilômetros e domine a sua região.</Text>
         <View style={s.points}>
           <Text style={s.point}>⬡  Territórios de {HEX_AREA_KM2} km² no mapa</Text>
-          <Text style={s.point}>♛  Quem correr mais no mês é o dono</Text>
-          <Text style={s.point}>↻  Todo dia 1º a disputa recomeça</Text>
+          <Text style={s.point}>♛  Quem tiver mais km no território é o dono</Text>
+          <Text style={s.point}>⚔  O domínio é seu até alguém te ultrapassar</Text>
         </View>
       </View>
 

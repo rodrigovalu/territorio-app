@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import MapView, { Marker, Polygon, PROVIDER_GOOGLE, type Region } from 'react-native-maps';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { DemoTag } from '@/components/DemoTag';
 import { getMyAlerts, getTerritories, type Territory } from '@/lib/api';
 import { currentMonthInfo } from '@/lib/format';
 import { HEX_AREA_KM2, cellBoundary, cellCenter, cellsInBounds, type LatLng } from '@/lib/grid';
@@ -195,6 +196,7 @@ export default function MapScreen() {
                   <Text style={[s.labelText, p.mine && { color: colors.accent }]} numberOfLines={1}>
                     {p.mine ? 'Você' : firstName(p.owner!.owner_name)}
                   </Text>
+                  {p.owner!.owner_is_demo && <DemoTag small />}
                   <Text style={s.labelKm}>{p.owner!.owner_km.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km</Text>
                 </View>
               </Marker>

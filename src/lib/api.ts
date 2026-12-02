@@ -13,6 +13,7 @@ export type Territory = {
   runner_up_km: number;
   runners: number;
   my_km: number;
+  owner_is_demo: boolean;
 };
 
 export type CellRank = {
@@ -22,6 +23,7 @@ export type CellRank = {
   color: string;
   avatar_url: string | null;
   km: number;
+  is_demo: boolean;
 };
 
 export type LeaderRow = {
@@ -32,6 +34,7 @@ export type LeaderRow = {
   avatar_url: string | null;
   territories: number;
   total_km: number;
+  is_demo: boolean;
 };
 
 export type RunRow = {

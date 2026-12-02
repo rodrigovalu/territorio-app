@@ -2,6 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
 
+import { DemoTag } from '@/components/DemoTag';
 import { Dot, Sub, Title, styles as ui } from '@/components/ui';
 import { getCellRanking, type CellRank } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -52,10 +53,13 @@ export default function TerritoryScreen() {
               <Text style={[ui.rowSmall, { width: 22, textAlign: 'right' }]}>{r.pos}</Text>
               <Dot color={r.color} />
               <View style={{ flex: 1 }}>
-                <Text style={ui.rowText}>
-                  {r.display_name}
-                  {r.user_id === me ? ' (você)' : ''}
-                </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                  <Text style={[ui.rowText, { flex: 0 }]}>
+                    {r.display_name}
+                    {r.user_id === me ? ' (você)' : ''}
+                  </Text>
+                  {r.is_demo && <DemoTag />}
+                </View>
                 {r.pos === 1 && <Text style={[ui.rowSmall, { color: '#FFD23F' }]}>♛ Dono do território</Text>}
               </View>
               <Text style={ui.rowValue}>{fmtKm(r.km)} km</Text>

@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { FlatList, RefreshControl, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { DemoTag } from '@/components/DemoTag';
 import { Dot, Sub, styles as ui } from '@/components/ui';
 import { getLeaderboard, type LeaderRow } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -57,10 +58,13 @@ export default function Ranking() {
               <Text style={[ui.rowSmall, { width: 22, textAlign: 'right' }]}>{item.pos}</Text>
               <Dot color={item.color} />
               <View style={{ flex: 1 }}>
-                <Text style={ui.rowText}>
-                  {item.display_name}
-                  {me ? ' (você)' : ''}
-                </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                  <Text style={[ui.rowText, { flex: 0 }]}>
+                    {item.display_name}
+                    {me ? ' (você)' : ''}
+                  </Text>
+                  {item.is_demo && <DemoTag />}
+                </View>
                 <Text style={ui.rowSmall}>{fmtKm(item.total_km)} km no mês</Text>
               </View>
               <Text style={ui.rowValue}>

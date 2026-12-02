@@ -106,3 +106,10 @@ Os alertas aparecem sempre dentro do app (🔔 no mapa). Para que cheguem també
 Regras dos alertas (em `supabase/migrations/20261124000000_territory_alerts.sql`):
 - **Em perigo:** o 2º colocado chegou a menos de 20% (ou 1 km) do dono. No máximo 1 aviso por território a cada 12 h.
 - **Perdido:** alguém passou o dono.
+
+## 8. Corredores de demonstração
+
+O banco tem 20 corredores de demonstração (marcados com o selo **DEMO**), um em cada uma das 20 cidades mais populosas do Brasil, cada um com uma corrida curta. Eles servem de alvo para os primeiros usuários: aparecem no mapa e nos rankings, mas não recebem alertas nem medalhas. No dia 1º de cada mês os km deles são copiados para o mês novo automaticamente (pg_cron), para continuarem como alvo.
+
+- Dados: `supabase/seed/demo-runners.sql` (gerado por `scripts/seed-demo.ts`).
+- **Remover todos** (no SQL Editor do Supabase): `select public.remove_demo_runners();` — apaga os corredores, as corridas e a renovação mensal.

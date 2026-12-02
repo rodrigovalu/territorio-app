@@ -139,7 +139,7 @@ export default function RunScreen() {
           setPath([]);
           if (r.status === 'sent') {
             celebrate(r.result.newAchievements);
-            router.push({ pathname: '/activity/[id]', params: { id: r.result.runId } });
+            router.push({ pathname: '/activity/[id]', params: { id: r.result.runId, fresh: '1' } });
           } else if (r.status === 'queued') {
             setMessage('Sem internet agora. A corrida foi guardada e será enviada automaticamente.');
             setPending(await pendingCount());

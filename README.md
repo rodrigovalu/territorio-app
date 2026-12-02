@@ -18,6 +18,7 @@ App de corrida com disputa de territórios. O mapa é dividido em hexágonos de 
 - **24 medalhas** em 4 níveis (bronze, prata, ouro, diamante): primeiro 1/5/10/21/42 km, número de corridas, km acumulados, **acessos na semana (3, 5, 7 dias)**, semanas seguidas, tempo nos 5 e 10 km, subida e territórios — concedidas só pelo servidor, com tela de comemoração
 - Mapa com o **nome do dono** em cada território
 - **Alertas de território**: notificação quando alguém está a menos de 20% de tomar um território seu, e quando ele é tomado
+- **Resumo ao concluir a corrida** e **cartão para compartilhar** (formato Stories, com mapa, km, pace, tempo e a marca PACE HUNTER)
 - Ranking geral do mês e ranking de cada território
 - Perfil: nome, cor, sair, **excluir conta e todos os dados**
 

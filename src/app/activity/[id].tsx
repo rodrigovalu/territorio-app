@@ -3,7 +3,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
 
-import { Stat, styles as ui } from '@/components/ui';
+import { ShareRunCard } from '@/components/ShareRunCard';
+import { Button, Stat, styles as ui } from '@/components/ui';
 import { getRun, type RunDetail } from '@/lib/api';
 import { fmtDayLong, fmtDuration, fmtKm, fmtPaceS, fmtTime } from '@/lib/format';
 import { colors, mapStyleDark } from '@/theme';
@@ -11,7 +12,8 @@ import { colors, mapStyleDark } from '@/theme';
 const UUID_RE = /^[0-9a-f-]{36}$/i;
 
 export default function ActivityScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, fresh } = useLocalSearchParams<{ id: string; fresh?: string }>();
+  const [shareOpen, setShareOpen] = useState(false);
   const [run, setRun] = useState<RunDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const mapRef = useRef<MapView>(null);
@@ -57,6 +59,7 @@ export default function ActivityScreen() {
       )}
 
       <View style={{ padding: 20 }}>
+        {fresh === '1' && <Text style={s.done}>Corrida concluída! 🎉</Text>}
         <Text style={s.date}>{fmtDayLong(run.started_at)}</Text>
         <Text style={s.km}>
           {fmtKm(run.distance_km, 2)} <Text style={s.kmUnit}>km</Text>
@@ -70,6 +73,20 @@ export default function ActivityScreen() {
           <Stat value={fmtPaceS(run.best_km_s)} label="km mais rápido" />
           <Stat value={`${run.elevation_gain_m} m`} label="subida acumulada" />
         </View>
+
+        <Button title="📤  Compartilhar corrida" onPress={() => setShareOpen(true)} style={{ marginTop: 16 }} />
+        <ShareRunCard
+          visible={shareOpen}
+          onClose={() => setShareOpen(false)}
+          data={{
+            distanceKm: run.distance_km,
+            movingSeconds: run.moving_seconds,
+            avgPaceS: run.avg_pace_s,
+            elevationGainM: run.elevation_gain_m,
+            startedAt: run.started_at,
+            coords,
+          }}
+        />
 
         <Text style={s.section}>Parciais por km</Text>
         {splits.length === 0 && <Text style={ui.sub}>Corrida com menos de 1 km.</Text>}
@@ -97,6 +114,7 @@ export default function ActivityScreen() {
 }
 
 const s = StyleSheet.create({
+  done: { color: colors.success, fontSize: 20, fontWeight: '900', marginBottom: 4 },
   date: { color: colors.mute, fontSize: 13.5, textTransform: 'capitalize' },
   km: { color: colors.ink, fontSize: 56, fontWeight: '900', fontVariant: ['tabular-nums'] },
   kmUnit: { fontSize: 22, color: colors.mute },
